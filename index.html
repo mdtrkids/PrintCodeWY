@@ -1,44 +1,47 @@
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WY · Code Export</title><link rel="stylesheet" href="styles.css">
-  <meta name="theme-color" content="#196449">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="WY Code">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <script defer src="pwa.js"></script>
-  <script defer src="vendor/xlsx.full.min.js"></script><script defer src="core.js"></script><script defer src="app.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WY Code Studio</title><meta name="theme-color" content="#edf0f5">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WY Code">
+<link rel="stylesheet" href="styles.css"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script defer src="vendor/xlsx.full.min.js"></script><script defer src="core.js"></script><script defer src="app.js"></script><script defer src="pwa.js"></script>
 </head>
 <body>
-<header><a class="brand" href="./"><span>WY</span> CODE STUDIO</a><span class="privacy">● ประมวลผลบนเครื่องของคุณ</span></header>
-<main>
-  <aside class="install-panel" id="install-panel"><div><strong>ติดตั้ง WY Code บนมือถือ</strong><p id="install-help">เปิดเมนูเบราว์เซอร์ แล้วเลือก “ติดตั้งแอป” หรือ “เพิ่มลงในหน้าจอหลัก”</p></div><button id="install-app" hidden>ติดตั้งแอป ↓</button></aside>
-  <div class="intro"><div class="eyebrow">EXCEL → CSV</div><h1>เตรียมโค้ดให้พร้อมใช้</h1><p>อัปโหลดไฟล์ ตั้งค่า Lot แล้วส่งออกโค้ดได้ในที่เดียว</p></div>
-  <div class="layout"><div class="settings">
-    <section class="card"><h2><span class="step">01</span> นำเข้าโค้ด</h2>
-      <label class="drop" id="drop"><span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><strong>เลือกไฟล์ Excel</strong><span>หรือลากไฟล์มาวางที่นี่ · .xls / .xlsx</span><input id="file" type="file" accept=".xls,.xlsx" aria-label="อัปโหลดไฟล์ Excel"></label>
-      <p id="file-name" class="file-name">ยังไม่ได้เลือกไฟล์</p>
-      <div id="mapping" hidden><label>ชีต<select id="sheet"></select></label><div class="two"><label>แถวหัวตาราง<input id="header-row" type="number" min="1" value="1"></label><label>คอลัมน์ CODE<select id="column"></select></label></div></div>
-      <div id="status" role="status" aria-live="polite"></div>
-    </section>
-    <section class="card"><h2><span class="step">02</span> ตั้งค่าการใช้งาน</h2>
-      <label>No. Lot <span class="required">*</span><input id="lot-number" type="number" min="1" max="9999" step="1" placeholder="เช่น 7"><small>ใช้ปี ค.ศ. ปัจจุบัน สร้างชื่อ Lot ให้อัตโนมัติ</small></label>
-      <label>ชื่อ Lot ที่จะส่งออก<input id="lot" readonly placeholder="WY26 LOT.07"></label>
-      <label>วันหมดอายุ <span class="required">*</span><input id="expiry" type="date" required><small>เริ่มต้นวันที่ 31 ธันวาคมของปีปัจจุบัน · ส่งออกเป็น DD/MM/YYYY (ค.ศ.)</small></label>
-      <fieldset><legend>ใช้สำหรับ</legend><div class="choices"><label><input type="radio" name="purpose" value="ขาย" checked><span>ขาย</span></label><label><input type="radio" name="purpose" value="แจก"><span>แจก</span></label></div></fieldset>
-      <label class="check"><input id="dedupe" type="checkbox"> ตัด CODE ซ้ำออก</label>
-      <label class="check"><input id="excel-mode" type="checkbox" aria-describedby="excel-help"> โหมดสำหรับเปิดใน Excel เท่านั้น</label>
-      <small id="excel-help">สำหรับ BarTender ให้ปล่อยช่องนี้ว่าง จะได้ CODE เช่น 015248 ตามต้นฉบับ หากเปิดโหมด Excel จะส่งเป็นสูตร ="015248"</small>
-    </section>
-  </div>
-  <section class="card preview"><div class="preview-heading"><div><div class="eyebrow">PREVIEW</div><h2>ตัวอย่างข้อมูล CSV</h2></div><span class="badge" id="count">0 รายการ</span></div>
-    <div class="summary"><span>4 คอลัมน์</span><span>UTF-8 รองรับภาษาไทย</span></div>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="ตัวอย่าง CSV เลื่อนเพื่อดูข้อมูลทั้งหมด"><table aria-label="ตัวอย่างข้อมูล CSV"><thead><tr><th scope="col">CODE</th><th scope="col">EXP</th><th scope="col">Lot</th><th scope="col">ใช้สำหรับ</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span><h3>โค้ดของคุณจะแสดงที่นี่</h3><p>เริ่มต้นด้วยการเลือกไฟล์ Excel ในส่วนนำเข้าโค้ด</p></div></div>
-    <p id="stats" class="hint">แสดงตัวอย่างสูงสุด 100 รายการ · ส่งออกข้อมูลครบทุกแถว</p>
-    <div class="export-area"><p id="ready" role="status" aria-live="polite">อัปโหลดไฟล์และกรอกข้อมูลเพื่อส่งออก</p><button id="export" disabled>ดาวน์โหลด Code.csv <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></button><small>ไฟล์ต้นฉบับจะไม่ถูกแก้ไขหรืออัปโหลดไปยังเซิร์ฟเวอร์</small></div>
-  </section></div>
-  <footer>WY CODE STUDIO <span>จัดการโค้ดง่าย ๆ ในเบราว์เซอร์</span></footer>
-</main></body></html>
+<div class="desktop-label"><span class="mini-logo">WY</span> Code Studio <span class="desktop-note">จัดเตรียมโค้ดได้ในที่เดียว</span></div>
+<main class="window">
+<header class="titlebar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><span class="window-title">WY Code Studio</span><span class="privacy"><i></i> ประมวลผลบนเครื่อง</span></header>
+<div class="workspace">
+<aside class="sidebar">
+<div class="sidebar-title"><span class="app-icon">WY</span><div><strong>Code Studio</strong><small>EXCEL TO CSV</small></div></div>
+<section class="import-section"><h2><span class="step">1</span> นำเข้าไฟล์</h2>
+<label class="drop" id="drop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><strong>เลือกไฟล์ Excel</strong><span>หรือลากไฟล์มาวาง · .xls / .xlsx</span><input id="file" type="file" accept=".xls,.xlsx" aria-label="อัปโหลดไฟล์ Excel"></label>
+<p id="file-name" class="file-name">ยังไม่ได้เลือกไฟล์</p><p id="import-info" class="import-info" hidden></p><div id="status" role="status" aria-live="polite"></div>
+</section>
+<section class="settings"><h2><span class="step">2</span> ตั้งค่าโค้ด</h2>
+<div class="two"><label>ปีของ Lot (ค.ศ.)<input id="lot-year" type="number" min="2000" max="2099" step="1" required inputmode="numeric" aria-describedby="year-help"></label><label>No. Lot<input id="lot-number" type="number" min="1" max="9999" step="1" placeholder="เช่น 7" required inputmode="numeric"></label></div>
+<small id="year-help">ทำล่วงหน้าได้ เช่น เลือก 2027 → WY27</small>
+<label class="lot-label">ชื่อ Lot ที่จะส่งออก<input id="lot" readonly placeholder="เลือกปีและ No. Lot"></label>
+<label>วันหมดอายุ<input id="expiry" type="date" required aria-describedby="expiry-help"></label><small id="expiry-help">เริ่มต้น 31 ธันวาคมของปี Lot · ส่งออกวัน/เดือน/ปี</small>
+<fieldset><legend>ใช้สำหรับ</legend><div class="choices"><label><input type="radio" name="purpose" value="ขาย" checked><span>ขาย</span></label><label><input type="radio" name="purpose" value="แจก"><span>แจก</span></label></div></fieldset>
+<label class="check"><input id="dedupe" type="checkbox"><span>ตัด CODE ซ้ำออก</span></label>
+<details class="advanced"><summary>ตัวเลือกสำหรับ Excel</summary><label class="check"><input id="excel-mode" type="checkbox" aria-describedby="excel-help"><span>เก็บเลข 0 เมื่อเปิดใน Excel</span></label><small id="excel-help">BarTender: ไม่ต้องเปิดตัวเลือกนี้ เพราะจะเพิ่มสูตร เช่น ="015248" ลงใน CSV</small></details>
+</section>
+<aside class="install-panel" id="install-panel"><strong>เปิดใช้เหมือนแอป</strong><p id="install-help">เมนูเบราว์เซอร์ → ติดตั้งแอป หรือเพิ่มลงหน้าจอหลัก</p><button id="install-app" hidden>ติดตั้ง WY Code ↓</button></aside>
+</aside>
+<section class="content">
+<div class="content-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>เตรียมโค้ดให้พร้อมใช้</h1><p>เลือกไฟล์ ตั้งค่า แล้วดาวน์โหลดได้ทันที</p></div><span class="file-badge">CSV</span></div>
+<div class="preview">
+<div class="preview-heading"><h2>ตัวอย่างข้อมูล</h2><span class="badge" id="count">0 รายการ</span></div>
+<div class="summary"><span id="export-mode-label">สำหรับ BarTender</span><span>4 คอลัมน์</span><span>UTF-8</span></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="ตัวอย่าง CSV เลื่อนเพื่อดูข้อมูลทั้งหมด"><table aria-label="ตัวอย่างข้อมูล CSV"><thead><tr><th scope="col">CODE</th><th scope="col">EXP</th><th scope="col">Lot</th><th scope="col">ใช้สำหรับ</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="empty" class="empty"><div class="document-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 5h16l9 9v29H13z"/><path d="M29 5v10h9M19 23h13M19 29h13M19 35h8"/></svg></div><h3>เริ่มต้นด้วยไฟล์ Excel ของคุณ</h3><p>ระบบค้นหาคอลัมน์ CODE หรือ รหัส ให้อัตโนมัติ</p></div></div>
+<p id="stats" class="hint"></p>
+</div>
+<div class="export-area"><div><strong>Code.csv</strong><p id="ready" role="status" aria-live="polite">อัปโหลดไฟล์และระบุ No. Lot เพื่อส่งออก</p></div><button id="export" disabled>ดาวน์โหลด CSV <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></button></div>
+<p class="local-note">ไฟล์ของคุณอยู่บนเครื่องเสมอ ไม่มีการส่ง Excel ไปยังเซิร์ฟเวอร์</p>
+</section>
+</div>
+</main><footer>WY CODE STUDIO <span>ออกแบบให้ใช้ได้ทั้งคอมพิวเตอร์และมือถือ</span></footer>
+</body></html>

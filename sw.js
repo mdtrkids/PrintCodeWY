@@ -1,5 +1,5 @@
 const PREFIX='wy-code-'+self.registration.scope;
-const CACHE=PREFIX+'v1';
+const CACHE=PREFIX+'v2';
 const FILES=['./','./index.html','./styles.css','./app.js','./core.js','./pwa.js','./manifest.webmanifest','./vendor/xlsx.full.min.js','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
 const ASSETS=new Set(FILES.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
